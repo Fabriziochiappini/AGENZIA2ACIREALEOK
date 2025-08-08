@@ -10,9 +10,10 @@ interface PropertyGridProps {
   filters?: SearchFilters;
   showAll?: boolean;
   maxColumns?: number;
+  mobileLimit?: number;
 }
 
-export function PropertyGrid({ filters, showAll = false, maxColumns = 3 }: PropertyGridProps) {
+export function PropertyGrid({ filters, showAll = false, maxColumns = 3, mobileLimit = 12 }: PropertyGridProps) {
   const [location] = useLocation();
 
   const { data: allProperties, isLoading, error } = useQuery<Property[]>({
@@ -40,8 +41,9 @@ export function PropertyGrid({ filters, showAll = false, maxColumns = 3 }: Prope
     }
   });
 
-  // Limit to 12 properties for homepage grid alignment, show all if showAll is true or filters are applied
-  const properties = showAll || filters ? allProperties : allProperties?.slice(0, 12);
+  // Limit properties for homepage grid alignment, show all if showAll is true or filters are applied
+  // Use mobileLimit for responsive behavior
+  const properties = showAll || filters ? allProperties : allProperties?.slice(0, mobileLimit);
 
   if (isLoading) {
     const gridCols = maxColumns === 2 ? "grid-cols-2 md:grid-cols-2" : "grid-cols-2 md:grid-cols-2 xl:grid-cols-3";

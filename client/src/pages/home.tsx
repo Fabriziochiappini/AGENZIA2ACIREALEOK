@@ -68,12 +68,19 @@ export default function Home() {
                 }
               </p>
 
-              {/* Search Filter in Properties Section */}
-              <PropertySearchFilter />
+              {/* Search Filter - Desktop Only */}
+              <div className="hidden md:block">
+                <PropertySearchFilter />
+              </div>
             </div>
 
             <div className="animate-slide-up">
-              <PropertyGrid filters={hasFilters ? filters : undefined} maxColumns={3} />
+              <PropertyGrid filters={hasFilters ? filters : undefined} maxColumns={3} mobileLimit={8} />
+            </div>
+
+            {/* Search Filter - Mobile Only (below properties) */}
+            <div className="block md:hidden mt-12">
+              <PropertySearchFilter />
             </div>
           </div>
         </section>
