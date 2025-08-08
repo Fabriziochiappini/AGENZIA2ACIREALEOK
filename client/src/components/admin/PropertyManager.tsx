@@ -612,6 +612,7 @@ export default function PropertyManager() {
                       <SelectItem value="rustici_e_terreni">Rustici e Terreni</SelectItem>
                       <SelectItem value="terreno_agricolo">Terreno Agricolo</SelectItem>
                       <SelectItem value="terreno_edificabile">Terreno Edificabile</SelectItem>
+                      <SelectItem value="locali_commerciali">Locali Commerciali</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>

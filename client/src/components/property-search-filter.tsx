@@ -21,7 +21,8 @@ const PROPERTY_CATEGORIES = [
   { value: "casa_singola_con_terreno", label: "Casa Singola con Terreno" },
   { value: "rustici_e_terreni", label: "Rustici e Terreni" },
   { value: "terreno_agricolo", label: "Terreno Agricolo" },
-  { value: "terreno_edificabile", label: "Terreno Edificabile" }
+  { value: "terreno_edificabile", label: "Terreno Edificabile" },
+  { value: "locali_commerciali", label: "Locali Commerciali" }
 ];
 
 export function PropertySearchFilter() {

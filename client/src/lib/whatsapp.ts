@@ -54,6 +54,7 @@ function getPropertyTypeLabel(propertyType?: string | null): string {
     case "rustici_e_terreni": return "Rustici e Terreni";
     case "terreno_agricolo": return "Terreno Agricolo";
     case "terreno_edificabile": return "Terreno Edificabile";
+    case "locali_commerciali": return "Locali Commerciali";
     default: return propertyType;
   }
 }
