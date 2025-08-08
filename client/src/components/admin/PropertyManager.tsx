@@ -12,7 +12,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { ImageManager } from "./ImageManager";
 import { 
   Plus, 
   Edit, 
@@ -28,6 +27,24 @@ import {
 } from "lucide-react";
 
 // Drag and Drop imports
+import {
+  DndContext,
+  closestCenter,
+  KeyboardSensor,
+  PointerSensor,
+  useSensor,
+  useSensors,
+} from '@dnd-kit/core';
+import {
+  arrayMove,
+  SortableContext,
+  sortableKeyboardCoordinates,
+  verticalListSortingStrategy,
+} from '@dnd-kit/sortable';
+import {
+  useSortable,
+} from '@dnd-kit/sortable';
+import { CSS } from '@dnd-kit/utilities';
 import type { Property, InsertProperty } from "@shared/schema";
 
 // Simple Property Item with Up/Down buttons
@@ -151,15 +168,40 @@ function PropertyItem({ property, onEdit, onDelete, onMoveUp, onMoveDown, isFirs
   );
 }
 
-// Simple Image Item Component
-function ImageItem({ image, index, onRemove }: { 
+// Sortable Image Item Component with Drag & Drop
+function SortableImageItem({ image, index, onRemove, id }: { 
   image: string; 
   index: number; 
   onRemove: (index: number) => void;
+  id: string;
 }) {
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({ id });
+
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+    opacity: isDragging ? 0.5 : 1,
+  };
+
   return (
-    <div className="relative group border-2 rounded-lg p-2 bg-white border-gray-200 hover:border-gray-300">
+    <div 
+      ref={setNodeRef} 
+      style={style} 
+      className="relative group border-2 rounded-lg p-2 bg-white border-gray-200 hover:border-gray-300 cursor-move"
+    >
       <div className="flex items-center gap-2">
+        {/* Drag Handle */}
+        <div {...attributes} {...listeners} className="cursor-grab active:cursor-grabbing flex-shrink-0 p-1 hover:bg-gray-100 rounded">
+          <span className="text-gray-400 select-none text-lg leading-none">⋮⋮</span>
+        </div>
+        
         <img 
           src={image} 
           alt={`Immagine ${index + 1}`}
@@ -469,6 +511,31 @@ export default function PropertyManager() {
     }
   };
 
+  // Drag and Drop sensors
+  const sensors = useSensors(
+    useSensor(PointerSensor),
+    useSensor(KeyboardSensor, {
+      coordinateGetter: sortableKeyboardCoordinates,
+    })
+  );
+
+  // Handle drag end for image reordering
+  const handleDragEnd = (event: any) => {
+    const { active, over } = event;
+
+    if (active.id !== over.id) {
+      const oldIndex = tempImages.findIndex((_, index) => `image-${index}` === active.id);
+      const newIndex = tempImages.findIndex((_, index) => `image-${index}` === over.id);
+      
+      const newImages = arrayMove(tempImages, oldIndex, newIndex);
+      setTempImages(newImages);
+      
+      if (editingProperty) {
+        setEditingProperty({ ...editingProperty, images: newImages });
+      }
+    }
+  };
+
 
   // Simple move handlers
   const handleMoveUp = (propertyId: number) => {
@@ -760,23 +827,16 @@ export default function PropertyManager() {
                         {tempImages.length > 0 && <span className="text-xs text-gray-500 ml-1">(La prima è quella principale)</span>}
                       </p>
                       <div className="space-x-2">
-                        {editingProperty && (
-                          <Button
-                            type="button"
-                            variant="outline"
-                            size="sm"
-                            onClick={() => setShowImageManager(true)}
-                            className="flex items-center gap-1 bg-purple-50 hover:bg-purple-100 text-purple-700 border-purple-200"
-                          >
-                            <ImageIcon className="h-3 w-3" />
-                            Gestisci Drag & Drop
-                          </Button>
-                        )}
-                        {!editingProperty && (
-                          <div className="text-xs text-gray-500 italic">
-                            Salva prima la proprietà per gestire il riordino foto
-                          </div>
-                        )}
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={() => setShowImageManager(true)}
+                          className="flex items-center gap-1"
+                        >
+                          <ImageIcon className="h-3 w-3" />
+                          Gestisci
+                        </Button>
                       </div>
                     </div>
                     <div className="grid grid-cols-6 gap-2">
@@ -890,27 +950,39 @@ export default function PropertyManager() {
         </Dialog>
 
         {/* Image Order Manager Modal */}
-        {showImageManager && editingProperty && (
+        {showImageManager && (
           <Dialog open={showImageManager} onOpenChange={setShowImageManager}>
-            <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
+            <DialogContent className="max-w-4xl">
               <DialogHeader>
-                <DialogTitle>Gestisci Immagini con Drag & Drop</DialogTitle>
+                <DialogTitle>Gestisci Ordine Immagini</DialogTitle>
                 <p className="text-sm text-gray-600">
-                  Gestisci le immagini della proprietà con funzionalità complete: drag & drop per riordinare, imposta immagine principale, elimina.
+                  Trascina le immagini usando le icone ⋮⋮ per riordinarle. La prima immagine sarà quella principale.
                 </p>
               </DialogHeader>
-              
-              <ImageManager propertyId={editingProperty.id} />
-              
-              <div className="flex justify-end pt-4 border-t">
-                <Button 
-                  onClick={() => {
-                    setShowImageManager(false);
-                    // Refresh the property data to sync the images
-                    queryClient.invalidateQueries({ queryKey: ['/api/properties'] });
-                  }}
-                  className="bg-purple-600 hover:bg-purple-700 text-white"
+              <div className="space-y-2 max-h-96 overflow-y-auto">
+                <DndContext 
+                  sensors={sensors}
+                  collisionDetection={closestCenter}
+                  onDragEnd={handleDragEnd}
                 >
+                  <SortableContext 
+                    items={tempImages.map((_, index) => `image-${index}`)}
+                    strategy={verticalListSortingStrategy}
+                  >
+                    {tempImages.map((img, index) => (
+                      <SortableImageItem
+                        key={`image-${index}`}
+                        id={`image-${index}`}
+                        image={img}
+                        index={index}
+                        onRemove={removeImage}
+                      />
+                    ))}
+                  </SortableContext>
+                </DndContext>
+              </div>
+              <div className="flex justify-end">
+                <Button onClick={() => setShowImageManager(false)}>
                   Fatto
                 </Button>
               </div>
