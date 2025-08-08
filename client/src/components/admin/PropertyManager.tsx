@@ -12,6 +12,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Checkbox } from "@/components/ui/checkbox";
 import { Badge } from "@/components/ui/badge";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { ImageManager } from "./ImageManager";
 import { 
   Plus, 
   Edit, 
@@ -759,16 +760,23 @@ export default function PropertyManager() {
                         {tempImages.length > 0 && <span className="text-xs text-gray-500 ml-1">(La prima è quella principale)</span>}
                       </p>
                       <div className="space-x-2">
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="sm"
-                          onClick={() => setShowImageManager(true)}
-                          className="flex items-center gap-1"
-                        >
-                          <ImageIcon className="h-3 w-3" />
-                          Gestisci
-                        </Button>
+                        {editingProperty && (
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            onClick={() => setShowImageManager(true)}
+                            className="flex items-center gap-1 bg-purple-50 hover:bg-purple-100 text-purple-700 border-purple-200"
+                          >
+                            <ImageIcon className="h-3 w-3" />
+                            Gestisci Drag & Drop
+                          </Button>
+                        )}
+                        {!editingProperty && (
+                          <div className="text-xs text-gray-500 italic">
+                            Salva prima la proprietà per gestire il riordino foto
+                          </div>
+                        )}
                       </div>
                     </div>
                     <div className="grid grid-cols-6 gap-2">
@@ -884,25 +892,25 @@ export default function PropertyManager() {
         {/* Image Order Manager Modal */}
         {showImageManager && editingProperty && (
           <Dialog open={showImageManager} onOpenChange={setShowImageManager}>
-            <DialogContent className="max-w-4xl">
+            <DialogContent className="max-w-6xl max-h-[90vh] overflow-y-auto">
               <DialogHeader>
-                <DialogTitle>Gestisci Ordine Immagini</DialogTitle>
+                <DialogTitle>Gestisci Immagini con Drag & Drop</DialogTitle>
                 <p className="text-sm text-gray-600">
-                  Gestisci le immagini della proprietà. La prima immagine sarà quella principale.
+                  Gestisci le immagini della proprietà con funzionalità complete: drag & drop per riordinare, imposta immagine principale, elimina.
                 </p>
               </DialogHeader>
-              <div className="space-y-2 max-h-96 overflow-y-auto">
-                {tempImages.map((img, index) => (
-                  <ImageItem
-                    key={`image-${index}`}
-                    image={img}
-                    index={index}
-                    onRemove={removeImage}
-                  />
-                ))}
-              </div>
-              <div className="flex justify-end">
-                <Button onClick={() => setShowImageManager(false)}>
+              
+              <ImageManager propertyId={editingProperty.id} />
+              
+              <div className="flex justify-end pt-4 border-t">
+                <Button 
+                  onClick={() => {
+                    setShowImageManager(false);
+                    // Refresh the property data to sync the images
+                    queryClient.invalidateQueries({ queryKey: ['/api/properties'] });
+                  }}
+                  className="bg-purple-600 hover:bg-purple-700 text-white"
+                >
                   Fatto
                 </Button>
               </div>
