@@ -223,7 +223,7 @@ export default function About() {
                 className="bg-white text-purple-600 hover:bg-purple-50"
                 asChild
               >
-                <Link href="/proprieta">
+                <Link href="/properties">
                   Vedi Proprietà
                 </Link>
               </Button>
