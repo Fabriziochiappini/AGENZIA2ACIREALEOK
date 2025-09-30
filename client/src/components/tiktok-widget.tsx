@@ -102,44 +102,43 @@ export function TikTokWidget() {
 
             <div 
               ref={scrollContainerRef}
-              className="overflow-x-scroll scrollbar-hide pb-6"
+              className="overflow-x-auto scrollbar-hide pb-6 px-4 md:px-12"
               style={{ 
                 WebkitOverflowScrolling: 'touch',
-                scrollSnapType: 'x mandatory'
+                scrollSnapType: 'x mandatory',
+                display: 'flex',
+                gap: '1rem'
               }}
             >
-              <div className="flex gap-4 px-4 md:px-12 md:justify-center" style={{ minWidth: 'max-content' }}>
-                {tiktokVideos.map((video) => (
-                  <div 
-                    key={video.id}
-                    className="flex-shrink-0"
-                    style={{ scrollSnapAlign: 'center' }}
-                    data-testid={`tiktok-video-${video.id}`}
+              {tiktokVideos.map((video) => (
+                <div 
+                  key={video.id}
+                  className="flex-shrink-0"
+                  style={{ scrollSnapAlign: 'start' }}
+                  data-testid={`tiktok-video-${video.id}`}
+                >
+                  <blockquote
+                    className="tiktok-embed"
+                    cite={video.url}
+                    data-video-id={video.id}
+                    style={{ 
+                      width: '325px',
+                      margin: '0'
+                    }}
                   >
-                    <blockquote
-                      className="tiktok-embed"
-                      cite={video.url}
-                      data-video-id={video.id}
-                      style={{ 
-                        maxWidth: '325px', 
-                        minWidth: '300px',
-                        margin: '0'
-                      }}
-                    >
-                      <section>
-                        <a
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          title="@agenzia2servizi"
-                          href={video.url}
-                        >
-                          @agenzia2servizi
-                        </a>
-                      </section>
-                    </blockquote>
-                  </div>
-                ))}
-              </div>
+                    <section>
+                      <a
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title="@agenzia2servizi"
+                        href={video.url}
+                      >
+                        @agenzia2servizi
+                      </a>
+                    </section>
+                  </blockquote>
+                </div>
+              ))}
             </div>
             {/* Scroll Indicator - Solo Mobile */}
             <div className="md:hidden text-center text-gray-400 text-sm mt-2 animate-pulse">
