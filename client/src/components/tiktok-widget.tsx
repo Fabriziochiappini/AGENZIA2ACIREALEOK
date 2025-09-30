@@ -1,7 +1,6 @@
 import { useEffect } from "react";
 import { SiTiktok } from "react-icons/si";
 import { Button } from "@/components/ui/button";
-import { Play } from "lucide-react";
 
 export function TikTokWidget() {
   useEffect(() => {
@@ -15,21 +14,18 @@ export function TikTokWidget() {
     };
   }, []);
 
-  const placeholderVideos = [
+  const tiktokVideos = [
     {
-      id: 1,
-      thumbnail: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=400&h=700&fit=crop",
-      title: "Tour Virtuale Villa Acireale"
+      id: "7551456787757567254",
+      url: "https://www.tiktok.com/@agenzia2servizi/video/7551456787757567254"
     },
     {
-      id: 2,
-      thumbnail: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=400&h=700&fit=crop",
-      title: "Appartamento Vista Mare"
+      id: "7550608272034696470",
+      url: "https://www.tiktok.com/@agenzia2servizi/video/7550608272034696470"
     },
     {
-      id: 3,
-      thumbnail: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&h=700&fit=crop",
-      title: "Casa Vacanza Sicilia"
+      id: "7550593639466994966",
+      url: "https://www.tiktok.com/@agenzia2servizi/video/7550593639466994966"
     }
   ];
 
@@ -67,39 +63,30 @@ export function TikTokWidget() {
           {/* Video Carousel - Scorrimento Orizzontale */}
           <div className="relative mb-12">
             <div className="overflow-x-auto scrollbar-hide pb-4">
-              <div className="flex gap-4 px-4 md:px-0">
-                {placeholderVideos.map((video) => (
+              <div className="flex gap-6 px-4 md:px-0 justify-center md:justify-start">
+                {tiktokVideos.map((video) => (
                   <div 
                     key={video.id}
-                    className="flex-shrink-0 w-[240px] md:w-[280px] relative group cursor-pointer rounded-2xl overflow-hidden shadow-2xl transform transition-all duration-300 hover:scale-105"
+                    className="flex-shrink-0"
                     data-testid={`tiktok-video-${video.id}`}
                   >
-                    <div className="aspect-[9/16] relative">
-                      <img 
-                        src={video.thumbnail}
-                        alt={video.title}
-                        className="w-full h-full object-cover"
-                      />
-                      {/* Overlay */}
-                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-                      
-                      {/* Play Button */}
-                      <div className="absolute inset-0 flex items-center justify-center">
-                        <div className="bg-white/90 rounded-full p-4 group-hover:bg-gradient-to-r group-hover:from-[#00f2ea] group-hover:to-[#ff0050] transition-all duration-300">
-                          <Play className="h-8 w-8 text-black group-hover:text-white fill-current" />
-                        </div>
-                      </div>
-
-                      {/* Title */}
-                      <div className="absolute bottom-0 left-0 right-0 p-4">
-                        <p className="text-white font-semibold text-sm">{video.title}</p>
-                      </div>
-
-                      {/* TikTok Badge */}
-                      <div className="absolute top-3 right-3">
-                        <SiTiktok className="h-6 w-6 text-white drop-shadow-lg" />
-                      </div>
-                    </div>
+                    <blockquote
+                      className="tiktok-embed"
+                      cite={video.url}
+                      data-video-id={video.id}
+                      style={{ maxWidth: '325px', minWidth: '280px' }}
+                    >
+                      <section>
+                        <a
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          title="@agenzia2servizi"
+                          href={video.url}
+                        >
+                          @agenzia2servizi
+                        </a>
+                      </section>
+                    </blockquote>
                   </div>
                 ))}
               </div>
