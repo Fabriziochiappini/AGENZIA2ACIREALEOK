@@ -29,6 +29,14 @@ export function TikTokWidget() {
     {
       id: "7550593639466994966",
       url: "https://www.tiktok.com/@agenzia2servizi/video/7550593639466994966"
+    },
+    {
+      id: "7530903508275514646",
+      url: "https://www.tiktok.com/@agenzia2servizi/video/7530903508275514646"
+    },
+    {
+      id: "7550608272034696470-2",
+      url: "https://www.tiktok.com/@agenzia2servizi/video/7550608272034696470"
     }
   ];
 
