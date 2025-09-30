@@ -8,6 +8,7 @@ import { SpecializedServices } from "@/components/specialized-services";
 
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
+import { TikTokWidget } from "@/components/tiktok-widget";
 import { PropertySearchFilter } from "@/components/property-search-filter";
 import type { SearchFilters } from "@shared/schema";
 import { SEOHead } from "@/components/seo-head";
@@ -183,6 +184,7 @@ export default function Home() {
         </section>
 
       </main>
+      <TikTokWidget />
       <Footer />
     </div>
   );
