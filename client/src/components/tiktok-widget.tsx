@@ -1,13 +1,45 @@
+import { useEffect } from "react";
 import { SiTiktok } from "react-icons/si";
 import { Button } from "@/components/ui/button";
+import { Play } from "lucide-react";
 
 export function TikTokWidget() {
+  useEffect(() => {
+    const script = document.createElement('script');
+    script.src = 'https://www.tiktok.com/embed.js';
+    script.async = true;
+    document.body.appendChild(script);
+
+    return () => {
+      document.body.removeChild(script);
+    };
+  }, []);
+
+  const placeholderVideos = [
+    {
+      id: 1,
+      thumbnail: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=400&h=700&fit=crop",
+      title: "Tour Virtuale Villa Acireale"
+    },
+    {
+      id: 2,
+      thumbnail: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=400&h=700&fit=crop",
+      title: "Appartamento Vista Mare"
+    },
+    {
+      id: 3,
+      thumbnail: "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400&h=700&fit=crop",
+      title: "Casa Vacanza Sicilia"
+    }
+  ];
+
   return (
     <section className="py-16 bg-gradient-to-br from-gray-900 via-gray-800 to-black relative overflow-hidden">
       {/* Decorative background elements */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute top-10 left-10 w-32 h-32 bg-[#00f2ea] rounded-full blur-3xl"></div>
         <div className="absolute bottom-10 right-10 w-40 h-40 bg-[#ff0050] rounded-full blur-3xl"></div>
+        <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-[#00f2ea] rounded-full blur-3xl transform -translate-x-1/2 -translate-y-1/2"></div>
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -28,9 +60,47 @@ export function TikTokWidget() {
           </h3>
           
           {/* Description */}
-          <p className="text-gray-300 text-lg md:text-xl mb-8 max-w-2xl mx-auto">
+          <p className="text-gray-300 text-lg md:text-xl mb-12 max-w-2xl mx-auto">
             Scopri le nostre proprietà in video! Tour virtuali, consigli immobiliari e molto altro su <span className="font-bold text-white">@agenzia2servizi</span>
           </p>
+
+          {/* Video Grid - PLACEHOLDER */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 max-w-5xl mx-auto">
+            {placeholderVideos.map((video) => (
+              <div 
+                key={video.id}
+                className="relative group cursor-pointer rounded-2xl overflow-hidden shadow-2xl transform transition-all duration-300 hover:scale-105"
+                data-testid={`tiktok-video-${video.id}`}
+              >
+                <div className="aspect-[9/16] relative">
+                  <img 
+                    src={video.thumbnail}
+                    alt={video.title}
+                    className="w-full h-full object-cover"
+                  />
+                  {/* Overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                  
+                  {/* Play Button */}
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="bg-white/90 rounded-full p-4 group-hover:bg-gradient-to-r group-hover:from-[#00f2ea] group-hover:to-[#ff0050] transition-all duration-300">
+                      <Play className="h-8 w-8 text-black group-hover:text-white fill-current" />
+                    </div>
+                  </div>
+
+                  {/* Title */}
+                  <div className="absolute bottom-0 left-0 right-0 p-4">
+                    <p className="text-white font-semibold text-sm">{video.title}</p>
+                  </div>
+
+                  {/* TikTok Badge */}
+                  <div className="absolute top-3 right-3">
+                    <SiTiktok className="h-6 w-6 text-white drop-shadow-lg" />
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
 
           {/* CTA Button */}
           <a
@@ -44,12 +114,12 @@ export function TikTokWidget() {
               className="bg-gradient-to-r from-[#00f2ea] to-[#ff0050] hover:from-[#00d9d1] hover:to-[#e6004a] text-white font-bold text-lg px-8 py-6 rounded-full shadow-2xl hover:shadow-[#00f2ea]/50 transition-all duration-300 transform hover:scale-105"
             >
               <SiTiktok className="mr-2 h-6 w-6" />
-              Visita il Nostro Profilo
+              Vedi Tutti i Video
             </Button>
           </a>
 
-          {/* Stats or additional info */}
-          <div className="mt-8 flex flex-wrap justify-center gap-8 text-gray-400">
+          {/* Stats */}
+          <div className="mt-12 flex flex-wrap justify-center gap-8 text-gray-400">
             <div className="text-center">
               <div className="text-2xl font-bold text-white">Tour Virtuali</div>
               <div className="text-sm">Video immobiliari</div>
