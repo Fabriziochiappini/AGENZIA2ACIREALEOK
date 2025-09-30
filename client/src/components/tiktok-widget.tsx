@@ -110,13 +110,16 @@ export function TikTokWidget() {
 
             <div 
               ref={scrollContainerRef}
-              className="pb-6"
+              className="scrollbar-hide pb-6"
               style={{ 
                 overflowX: 'scroll',
+                overflowY: 'hidden',
                 WebkitOverflowScrolling: 'touch',
                 whiteSpace: 'nowrap',
                 scrollSnapType: 'x mandatory',
-                padding: '0 1rem'
+                padding: '0 1rem',
+                scrollbarWidth: 'none',
+                msOverflowStyle: 'none'
               }}
             >
               {tiktokVideos.map((video) => (
@@ -125,8 +128,8 @@ export function TikTokWidget() {
                   style={{ 
                     display: 'inline-block',
                     verticalAlign: 'top',
-                    scrollSnapAlign: 'start',
-                    width: '325px',
+                    scrollSnapAlign: 'center',
+                    width: '260px',
                     marginRight: '1rem',
                     whiteSpace: 'normal'
                   }}
@@ -137,8 +140,9 @@ export function TikTokWidget() {
                     cite={video.url}
                     data-video-id={video.id}
                     style={{ 
-                      width: '325px',
-                      margin: '0'
+                      width: '260px',
+                      margin: '0',
+                      maxWidth: '260px'
                     }}
                   >
                     <section>
@@ -156,8 +160,8 @@ export function TikTokWidget() {
               ))}
             </div>
             {/* Scroll Indicator - Solo Mobile */}
-            <div className="md:hidden text-center text-gray-400 text-sm mt-2 animate-pulse">
-              👉 Scorri per vedere altri video 👈
+            <div className="md:hidden text-center text-gray-400 text-sm mt-2">
+              Usa le frecce per navigare
             </div>
           </div>
 
