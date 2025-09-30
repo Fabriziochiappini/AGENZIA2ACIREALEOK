@@ -64,42 +64,50 @@ export function TikTokWidget() {
             Scopri le nostre proprietà in video! Tour virtuali, consigli immobiliari e molto altro su <span className="font-bold text-white">@agenzia2servizi</span>
           </p>
 
-          {/* Video Grid - PLACEHOLDER */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12 max-w-5xl mx-auto">
-            {placeholderVideos.map((video) => (
-              <div 
-                key={video.id}
-                className="relative group cursor-pointer rounded-2xl overflow-hidden shadow-2xl transform transition-all duration-300 hover:scale-105"
-                data-testid={`tiktok-video-${video.id}`}
-              >
-                <div className="aspect-[9/16] relative">
-                  <img 
-                    src={video.thumbnail}
-                    alt={video.title}
-                    className="w-full h-full object-cover"
-                  />
-                  {/* Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-                  
-                  {/* Play Button */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="bg-white/90 rounded-full p-4 group-hover:bg-gradient-to-r group-hover:from-[#00f2ea] group-hover:to-[#ff0050] transition-all duration-300">
-                      <Play className="h-8 w-8 text-black group-hover:text-white fill-current" />
+          {/* Video Carousel - Scorrimento Orizzontale */}
+          <div className="relative mb-12">
+            <div className="overflow-x-auto scrollbar-hide pb-4">
+              <div className="flex gap-4 px-4 md:px-0">
+                {placeholderVideos.map((video) => (
+                  <div 
+                    key={video.id}
+                    className="flex-shrink-0 w-[240px] md:w-[280px] relative group cursor-pointer rounded-2xl overflow-hidden shadow-2xl transform transition-all duration-300 hover:scale-105"
+                    data-testid={`tiktok-video-${video.id}`}
+                  >
+                    <div className="aspect-[9/16] relative">
+                      <img 
+                        src={video.thumbnail}
+                        alt={video.title}
+                        className="w-full h-full object-cover"
+                      />
+                      {/* Overlay */}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                      
+                      {/* Play Button */}
+                      <div className="absolute inset-0 flex items-center justify-center">
+                        <div className="bg-white/90 rounded-full p-4 group-hover:bg-gradient-to-r group-hover:from-[#00f2ea] group-hover:to-[#ff0050] transition-all duration-300">
+                          <Play className="h-8 w-8 text-black group-hover:text-white fill-current" />
+                        </div>
+                      </div>
+
+                      {/* Title */}
+                      <div className="absolute bottom-0 left-0 right-0 p-4">
+                        <p className="text-white font-semibold text-sm">{video.title}</p>
+                      </div>
+
+                      {/* TikTok Badge */}
+                      <div className="absolute top-3 right-3">
+                        <SiTiktok className="h-6 w-6 text-white drop-shadow-lg" />
+                      </div>
                     </div>
                   </div>
-
-                  {/* Title */}
-                  <div className="absolute bottom-0 left-0 right-0 p-4">
-                    <p className="text-white font-semibold text-sm">{video.title}</p>
-                  </div>
-
-                  {/* TikTok Badge */}
-                  <div className="absolute top-3 right-3">
-                    <SiTiktok className="h-6 w-6 text-white drop-shadow-lg" />
-                  </div>
-                </div>
+                ))}
               </div>
-            ))}
+            </div>
+            {/* Scroll Indicator */}
+            <div className="text-center text-gray-400 text-sm mt-2">
+              ← Scorri per vedere altri video →
+            </div>
           </div>
 
           {/* CTA Button */}

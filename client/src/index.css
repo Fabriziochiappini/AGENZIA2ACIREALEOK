@@ -228,3 +228,13 @@ img[loading="lazy"] {
 ::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(135deg, hsl(210, 100%, 66%), hsl(280, 100%, 80%));
 }
+
+/* Hide Scrollbar for horizontal carousels */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
