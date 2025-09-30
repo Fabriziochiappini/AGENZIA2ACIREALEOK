@@ -184,22 +184,6 @@ export function TikTokWidget() {
               Vedi Tutti i Video
             </Button>
           </a>
-
-          {/* Stats */}
-          <div className="mt-12 flex flex-wrap justify-center gap-8 text-gray-400">
-            <div className="text-center">
-              <div className="text-2xl font-bold text-white">Tour Virtuali</div>
-              <div className="text-sm">Video immobiliari</div>
-            </div>
-            <div className="text-center">
-              <div className="text-2xl font-bold text-white">Consigli Expert</div>
-              <div className="text-sm">Suggerimenti utili</div>
-            </div>
-            <div className="text-center">
-              <div className="text-2xl font-bold text-white">Novità</div>
-              <div className="text-sm">Nuove proprietà</div>
-            </div>
-          </div>
         </div>
       </div>
     </section>
