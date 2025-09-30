@@ -1,8 +1,11 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { SiTiktok } from "react-icons/si";
 import { Button } from "@/components/ui/button";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 export function TikTokWidget() {
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
     const script = document.createElement('script');
     script.src = 'https://www.tiktok.com/embed.js';
@@ -28,6 +31,21 @@ export function TikTokWidget() {
       url: "https://www.tiktok.com/@agenzia2servizi/video/7550593639466994966"
     }
   ];
+
+  const scroll = (direction: 'left' | 'right') => {
+    if (scrollContainerRef.current) {
+      const scrollAmount = 350;
+      const currentScroll = scrollContainerRef.current.scrollLeft;
+      const targetScroll = direction === 'left' 
+        ? currentScroll - scrollAmount 
+        : currentScroll + scrollAmount;
+      
+      scrollContainerRef.current.scrollTo({
+        left: targetScroll,
+        behavior: 'smooth'
+      });
+    }
+  };
 
   return (
     <section className="py-16 bg-gradient-to-br from-gray-900 via-gray-800 to-black relative overflow-hidden">
@@ -62,14 +80,35 @@ export function TikTokWidget() {
 
           {/* Video Carousel - Scorrimento Orizzontale */}
           <div className="relative mb-12 -mx-4 md:mx-0">
+            {/* Freccia Sinistra */}
+            <button
+              onClick={() => scroll('left')}
+              className="hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-gradient-to-r from-[#00f2ea] to-[#ff0050] hover:from-[#00d9d1] hover:to-[#e6004a] text-white rounded-full p-3 shadow-2xl hover:shadow-[#00f2ea]/50 transition-all duration-300 transform hover:scale-110"
+              aria-label="Scorri a sinistra"
+              data-testid="button-scroll-left"
+            >
+              <ChevronLeft className="h-6 w-6" />
+            </button>
+
+            {/* Freccia Destra */}
+            <button
+              onClick={() => scroll('right')}
+              className="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-gradient-to-r from-[#00f2ea] to-[#ff0050] hover:from-[#00d9d1] hover:to-[#e6004a] text-white rounded-full p-3 shadow-2xl hover:shadow-[#00f2ea]/50 transition-all duration-300 transform hover:scale-110"
+              aria-label="Scorri a destra"
+              data-testid="button-scroll-right"
+            >
+              <ChevronRight className="h-6 w-6" />
+            </button>
+
             <div 
+              ref={scrollContainerRef}
               className="overflow-x-scroll scrollbar-hide pb-6"
               style={{ 
                 WebkitOverflowScrolling: 'touch',
                 scrollSnapType: 'x mandatory'
               }}
             >
-              <div className="flex gap-4 px-4 md:px-0 md:justify-center" style={{ minWidth: 'max-content' }}>
+              <div className="flex gap-4 px-4 md:px-12 md:justify-center" style={{ minWidth: 'max-content' }}>
                 {tiktokVideos.map((video) => (
                   <div 
                     key={video.id}
@@ -102,8 +141,8 @@ export function TikTokWidget() {
                 ))}
               </div>
             </div>
-            {/* Scroll Indicator */}
-            <div className="text-center text-gray-400 text-sm mt-2 animate-pulse">
+            {/* Scroll Indicator - Solo Mobile */}
+            <div className="md:hidden text-center text-gray-400 text-sm mt-2 animate-pulse">
               👉 Scorri per vedere altri video 👈
             </div>
           </div>
