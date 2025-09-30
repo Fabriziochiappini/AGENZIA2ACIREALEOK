@@ -131,7 +131,9 @@ export function TikTokWidget() {
                     scrollSnapAlign: 'center',
                     width: '220px',
                     marginRight: '1rem',
-                    whiteSpace: 'normal'
+                    whiteSpace: 'normal',
+                    maxHeight: '500px',
+                    overflow: 'hidden'
                   }}
                   data-testid={`tiktok-video-${video.id}`}
                 >
@@ -142,7 +144,9 @@ export function TikTokWidget() {
                     style={{ 
                       width: '220px',
                       margin: '0',
-                      maxWidth: '220px'
+                      maxWidth: '220px',
+                      transform: 'scale(0.85)',
+                      transformOrigin: 'top center'
                     }}
                   >
                     <section>
