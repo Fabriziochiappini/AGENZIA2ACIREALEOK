@@ -61,20 +61,31 @@ export function TikTokWidget() {
           </p>
 
           {/* Video Carousel - Scorrimento Orizzontale */}
-          <div className="relative mb-12">
-            <div className="overflow-x-auto scrollbar-hide pb-4">
-              <div className="flex gap-6 px-4 md:px-0 justify-center md:justify-start">
+          <div className="relative mb-12 -mx-4 md:mx-0">
+            <div 
+              className="overflow-x-scroll scrollbar-hide pb-6"
+              style={{ 
+                WebkitOverflowScrolling: 'touch',
+                scrollSnapType: 'x mandatory'
+              }}
+            >
+              <div className="flex gap-4 px-4 md:px-0 md:justify-center" style={{ minWidth: 'max-content' }}>
                 {tiktokVideos.map((video) => (
                   <div 
                     key={video.id}
                     className="flex-shrink-0"
+                    style={{ scrollSnapAlign: 'center' }}
                     data-testid={`tiktok-video-${video.id}`}
                   >
                     <blockquote
                       className="tiktok-embed"
                       cite={video.url}
                       data-video-id={video.id}
-                      style={{ maxWidth: '325px', minWidth: '280px' }}
+                      style={{ 
+                        maxWidth: '325px', 
+                        minWidth: '300px',
+                        margin: '0'
+                      }}
                     >
                       <section>
                         <a
@@ -92,8 +103,8 @@ export function TikTokWidget() {
               </div>
             </div>
             {/* Scroll Indicator */}
-            <div className="text-center text-gray-400 text-sm mt-2">
-              ← Scorri per vedere altri video →
+            <div className="text-center text-gray-400 text-sm mt-2 animate-pulse">
+              👉 Scorri per vedere altri video 👈
             </div>
           </div>
 
