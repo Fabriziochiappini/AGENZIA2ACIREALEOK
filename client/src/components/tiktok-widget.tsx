@@ -87,11 +87,11 @@ export function TikTokWidget() {
           </p>
 
           {/* Video Carousel - Scorrimento Orizzontale */}
-          <div className="relative mb-12 -mx-4 md:mx-0">
+          <div className="relative mb-12">
             {/* Freccia Sinistra */}
             <button
               onClick={() => scroll('left')}
-              className="hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 z-10 bg-gradient-to-r from-[#00f2ea] to-[#ff0050] hover:from-[#00d9d1] hover:to-[#e6004a] text-white rounded-full p-3 shadow-2xl hover:shadow-[#00f2ea]/50 transition-all duration-300 transform hover:scale-110"
+              className="hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 z-20 bg-gradient-to-r from-[#00f2ea] to-[#ff0050] hover:from-[#00d9d1] hover:to-[#e6004a] text-white rounded-full p-3 shadow-2xl hover:shadow-[#00f2ea]/50 transition-all duration-300 transform hover:scale-110"
               aria-label="Scorri a sinistra"
               data-testid="button-scroll-left"
             >
@@ -101,7 +101,7 @@ export function TikTokWidget() {
             {/* Freccia Destra */}
             <button
               onClick={() => scroll('right')}
-              className="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 z-10 bg-gradient-to-r from-[#00f2ea] to-[#ff0050] hover:from-[#00d9d1] hover:to-[#e6004a] text-white rounded-full p-3 shadow-2xl hover:shadow-[#00f2ea]/50 transition-all duration-300 transform hover:scale-110"
+              className="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 z-20 bg-gradient-to-r from-[#00f2ea] to-[#ff0050] hover:from-[#00d9d1] hover:to-[#e6004a] text-white rounded-full p-3 shadow-2xl hover:shadow-[#00f2ea]/50 transition-all duration-300 transform hover:scale-110"
               aria-label="Scorri a destra"
               data-testid="button-scroll-right"
             >
@@ -110,19 +110,23 @@ export function TikTokWidget() {
 
             <div 
               ref={scrollContainerRef}
-              className="overflow-x-auto scrollbar-hide pb-6 px-4 md:px-12"
+              className="overflow-x-scroll scrollbar-hide pb-6"
               style={{ 
                 WebkitOverflowScrolling: 'touch',
-                scrollSnapType: 'x mandatory',
                 display: 'flex',
-                gap: '1rem'
+                gap: '1rem',
+                scrollSnapType: 'x mandatory',
+                padding: '0 1rem'
               }}
             >
               {tiktokVideos.map((video) => (
                 <div 
                   key={video.id}
                   className="flex-shrink-0"
-                  style={{ scrollSnapAlign: 'start' }}
+                  style={{ 
+                    scrollSnapAlign: 'start',
+                    width: '325px'
+                  }}
                   data-testid={`tiktok-video-${video.id}`}
                 >
                   <blockquote
@@ -130,7 +134,7 @@ export function TikTokWidget() {
                     cite={video.url}
                     data-video-id={video.id}
                     style={{ 
-                      width: '325px',
+                      width: '100%',
                       margin: '0'
                     }}
                   >
