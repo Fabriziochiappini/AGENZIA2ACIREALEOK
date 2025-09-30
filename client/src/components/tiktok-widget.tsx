@@ -42,7 +42,7 @@ export function TikTokWidget() {
 
   const scroll = (direction: 'left' | 'right') => {
     if (scrollContainerRef.current) {
-      const scrollAmount = 350;
+      const scrollAmount = 240;
       const currentScroll = scrollContainerRef.current.scrollLeft;
       const targetScroll = direction === 'left' 
         ? currentScroll - scrollAmount 
@@ -129,7 +129,7 @@ export function TikTokWidget() {
                     display: 'inline-block',
                     verticalAlign: 'top',
                     scrollSnapAlign: 'center',
-                    width: '260px',
+                    width: '220px',
                     marginRight: '1rem',
                     whiteSpace: 'normal'
                   }}
@@ -140,9 +140,9 @@ export function TikTokWidget() {
                     cite={video.url}
                     data-video-id={video.id}
                     style={{ 
-                      width: '260px',
+                      width: '220px',
                       margin: '0',
-                      maxWidth: '260px'
+                      maxWidth: '220px'
                     }}
                   >
                     <section>
