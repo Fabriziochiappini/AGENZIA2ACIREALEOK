@@ -110,11 +110,11 @@ export function TikTokWidget() {
 
             <div 
               ref={scrollContainerRef}
-              className="overflow-x-scroll scrollbar-hide pb-6"
+              className="pb-6"
               style={{ 
+                overflowX: 'scroll',
                 WebkitOverflowScrolling: 'touch',
-                display: 'flex',
-                gap: '1rem',
+                whiteSpace: 'nowrap',
                 scrollSnapType: 'x mandatory',
                 padding: '0 1rem'
               }}
@@ -122,10 +122,13 @@ export function TikTokWidget() {
               {tiktokVideos.map((video) => (
                 <div 
                   key={video.id}
-                  className="flex-shrink-0"
                   style={{ 
+                    display: 'inline-block',
+                    verticalAlign: 'top',
                     scrollSnapAlign: 'start',
-                    width: '325px'
+                    width: '325px',
+                    marginRight: '1rem',
+                    whiteSpace: 'normal'
                   }}
                   data-testid={`tiktok-video-${video.id}`}
                 >
@@ -134,7 +137,7 @@ export function TikTokWidget() {
                     cite={video.url}
                     data-video-id={video.id}
                     style={{ 
-                      width: '100%',
+                      width: '325px',
                       margin: '0'
                     }}
                   >
