@@ -91,21 +91,21 @@ export function TikTokWidget() {
             {/* Freccia Sinistra */}
             <button
               onClick={() => scroll('left')}
-              className="hidden md:flex absolute left-0 top-1/2 -translate-y-1/2 z-20 bg-gradient-to-r from-[#00f2ea] to-[#ff0050] hover:from-[#00d9d1] hover:to-[#e6004a] text-white rounded-full p-3 shadow-2xl hover:shadow-[#00f2ea]/50 transition-all duration-300 transform hover:scale-110"
+              className="absolute left-2 md:left-4 top-1/2 -translate-y-1/2 z-20 bg-gradient-to-r from-[#00f2ea] to-[#ff0050] hover:from-[#00d9d1] hover:to-[#e6004a] text-white rounded-full p-3 md:p-4 shadow-2xl hover:shadow-[#00f2ea]/50 transition-all duration-300 transform hover:scale-110 flex items-center justify-center"
               aria-label="Scorri a sinistra"
               data-testid="button-scroll-left"
             >
-              <ChevronLeft className="h-6 w-6" />
+              <ChevronLeft className="h-6 w-6 md:h-8 md:w-8" />
             </button>
 
             {/* Freccia Destra */}
             <button
               onClick={() => scroll('right')}
-              className="hidden md:flex absolute right-0 top-1/2 -translate-y-1/2 z-20 bg-gradient-to-r from-[#00f2ea] to-[#ff0050] hover:from-[#00d9d1] hover:to-[#e6004a] text-white rounded-full p-3 shadow-2xl hover:shadow-[#00f2ea]/50 transition-all duration-300 transform hover:scale-110"
+              className="absolute right-2 md:right-4 top-1/2 -translate-y-1/2 z-20 bg-gradient-to-r from-[#00f2ea] to-[#ff0050] hover:from-[#00d9d1] hover:to-[#e6004a] text-white rounded-full p-3 md:p-4 shadow-2xl hover:shadow-[#00f2ea]/50 transition-all duration-300 transform hover:scale-110 flex items-center justify-center"
               aria-label="Scorri a destra"
               data-testid="button-scroll-right"
             >
-              <ChevronRight className="h-6 w-6" />
+              <ChevronRight className="h-6 w-6 md:h-8 md:w-8" />
             </button>
 
             <div 
